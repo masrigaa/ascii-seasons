@@ -143,6 +143,7 @@
       targetActive = clamp(Math.round((W * H) / 42000 * density), 14, 24);
       while (leaves.length < targetActive + 20) leaves.push(resetLeaf({}, true));
       while (leaves.length > targetActive + 20) leaves.pop();
+      draw(); /* first frame even if rAF is throttled */
     }
 
     function resetLeaf(leaf, initial) {

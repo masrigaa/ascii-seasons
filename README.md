@@ -1,28 +1,45 @@
-# ascii-seasons
+<div align="center">
 
-**Three small seasons, drawn one character cell at a time — ambient, dependency-free, and made to drop into any page.**
+# 🍂🌸🏮 ascii-seasons
+
+**Three small seasons, drawn one character cell at a time.**
 
 `javascript`  •  `canvas`  •  `ascii-art`  •  `animation`  •  `no-dependencies`
 
-**[Live demo](https://masrigaa.github.io/ascii-seasons/)** · **[MIT license](LICENSE)**
+[![License: MIT](https://img.shields.io/badge/License-MIT-f7b731?style=for-the-badge)](LICENSE)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)
+![No build step](https://img.shields.io/badge/build-none-8b949e?style=for-the-badge)
+
+### [▶ Live demo](https://masrigaa.github.io/ascii-seasons/)
+
+---
+
+</div>
+
+<img src="media/autumn.png" alt="Autumn scene" width="100%">
+
+<p align="center"><i>Autumn — leaves, gust, and a character-cell clock</i></p>
 
 ---
 
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="media/autumn.png" alt="Autumn leaves on a dark floor" width="49%">
-  <img src="media/spring.png" alt="Spring sakura petals" width="49%">
+  <img src="media/autumn.png" alt="Autumn" width="49%">
+  <img src="media/spring.png" alt="Spring" width="49%">
 </p>
 
 <p align="center"><i>Autumn leaves · Spring sakura petals</i></p>
 
 <p align="center">
-  <img src="media/summer.png" alt="Summer paper lanterns" width="49%">
-  <img src="media/spring-white.png" alt="Spring on a white background" width="49%">
+  <img src="media/summer.png" alt="Summer" width="49%">
+  <img src="media/spring-white.png" alt="Spring on white" width="49%">
 </p>
 
 <p align="center"><i>Paper lanterns · Spring on a pastel-white background</i></p>
+
+> 💡 **Try it live:** pick a season in the bottom dock, pick a background in the
+> left rail, then click the scene itself. No install, no sign-in, no build.
 
 ---
 
@@ -90,25 +107,27 @@ same way.
 
 ### Options
 
-| Option | What it does |
-| :---: | :---: |
-| `density` | Particle-count multiplier. Also accepts `?density=0.8`. |
-| `background` | Canvas clear colour; pale values switch to dark glyph ink. |
-| `target` | Element or selector. Defaults to `document.body`. |
+<table align="center">
+  <tr><th>Option</th><th>What it does</th></tr>
+  <tr><td><code>density</code></td><td>Particle-count multiplier. Also accepts <code>?density=0.8</code>.</td></tr>
+  <tr><td><code>background</code></td><td>Canvas clear colour; pale values switch to dark glyph ink.</td></tr>
+  <tr><td><code>target</code></td><td>Element or selector. Defaults to <code>document.body</code>.</td></tr>
+</table>
 
-`SEASON_THEMES` in `js/themes.js` holds the five swatches used by the demo:
+`SEASON_THEMES` in `js/themes.js` holds the five swatches:
 **White**, **Black**, **Blush**, **Mint**, **Lavender**. Black is the default.
 
 ---
 
 ## 🎛 Controls
 
-| Control | Action |
-| :---: | :---: |
-| Bottom dock | Autumn / Spring / Summer |
-| Left rail | Background colour |
-| Left click on the scene | Gust (autumn, spring) or lantern ignition (summer) |
-| Right click / keyboard | Nothing |
+<table align="center">
+  <tr><th>Control</th><th>Action</th></tr>
+  <tr><td>Bottom dock</td><td>Autumn / Spring / Summer</td></tr>
+  <tr><td>Left rail</td><td>Background colour</td></tr>
+  <tr><td>Left click on the scene</td><td>Gust (autumn, spring) or lantern ignition (summer)</td></tr>
+  <tr><td>Right click / keyboard</td><td>Nothing</td></tr>
+</table>
 
 ---
 
@@ -126,4 +145,8 @@ MIT — see [LICENSE](LICENSE). Free to use, modify and embed.
 
 ---
 
+<div align="center">
+
 Crafted by **Asla** · *November 2026*
+
+</div>

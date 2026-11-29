@@ -137,6 +137,7 @@
       while (countFloating() < targetCount && lanterns.length < MAX_LANTERNS) {
         lanterns.push(resetLantern({}, true));
       }
+      draw(); /* first frame even if rAF is throttled */
     }
 
     function countFloating() {

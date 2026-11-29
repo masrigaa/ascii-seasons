@@ -239,6 +239,7 @@
       targetTotal = targetActive + 14;
       while (leaves.length < targetTotal) leaves.push(resetLeaf({}, true));
       while (leaves.length > targetTotal) leaves.pop();
+      draw(); /* first frame even if rAF is throttled */
     }
 
     function resetLeaf(leaf, initial) {
