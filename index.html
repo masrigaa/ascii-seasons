@@ -352,7 +352,7 @@
       var wdSize = Math.round(46 * scale), dtSize = Math.round(40 * scale);
       var colors = clockColors();
       var hh = pad2(now.getHours()), mm = pad2(now.getMinutes()), ss = pad2(now.getSeconds());
-      stamp(hh, big, (CW - raster(hh, big).w) / 2, CH * 0.31, colors);
+      stamp(hh, big, (CW - raster(hh, big).w) / 2, CH * 0.36, colors);
       var wm = raster(mm, big).w, ws = raster(ss, secSize).w;
       var gap = Math.round(14 * scale), sx = (CW - wm - gap - ws) / 2;
       stamp(mm, big, sx, CH * 0.58, colors);
