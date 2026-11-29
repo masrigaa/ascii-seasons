@@ -426,11 +426,16 @@
     });
 
     document.body.dataset.season = 'autumn';
-    sizeClock();
-    updateStatus();
-    mount();
-    setInterval(updateClock, 250);
-    window.addEventListener('resize', sizeClock);
+    /* Keep the scene alive even if the clock fails on an older browser. */
+    try { mount(); } catch (e) { console.error('scene mount failed', e); }
+    try { sizeClock(); } catch (e) { console.error('clock init failed', e); }
+    try { updateStatus(); } catch (e) { console.error('status init failed', e); }
+    setInterval(function () {
+      try { updateClock(); } catch (e) { /* one bad frame must not stop the clock */ }
+    }, 250);
+    window.addEventListener('resize', function () {
+      try { sizeClock(); } catch (e) { /* keep the last good frame */ }
+    });
   })();
 </script>
 </body>
