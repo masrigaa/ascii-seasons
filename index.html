@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seasons — character-cell studies</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --surface: #1e2126;
+    --surface-raised: #24282e;
+    --border: #3a4048;
+    --ink: #f7f5f1;
+    --body: #d5d1c9;
+    --mute: #9099a1;
+    --accent: #e8a15c;
+    --accent-deep: #a85f2e;
+    --on-accent: #1b120c;
+    --ring-focus: rgba(232, 161, 92, 0.6);
+    --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --shadow-lift: 0 8px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  body[data-season="spring"] {
+    --accent: #e6a0b8;
+    --accent-deep: #c2708c;
+    --on-accent: #1a1015;
+    --ring-focus: rgba(230, 160, 184, 0.6);
+  }
+
+  body[data-season="summer"] {
+    --accent: #f0c661;
+    --accent-deep: #b98b2e;
+    --on-accent: #1a1408;
+    --ring-focus: rgba(240, 198, 97, 0.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--ring-focus); outline-offset: 3px; }
+
+  #stage { position: fixed; inset: 0; }
+
+  #centerpiece {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 5;
+    color: var(--ink);
+  }
+
+  #clock {
+    display: block;
+    width: min(600px, 88vw);
+    height: 520px;
+  }
+
+  .caption {
+    position: relative;
+    top: -66px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.14em;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+
+  body[data-bg-light="true"] #centerpiece { color: #211a24; }
+  body[data-bg-light="true"] .caption { color: var(--accent-deep); }
+
+  .gh-link {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--surface);
+    color: var(--body);
+    font: 500 12px/1 var(--font-body);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: var(--shadow-lift);
+    transition: background 200ms ease-out, color 200ms ease-out;
+  }
+
+  .gh-link:hover { background: var(--surface-raised); color: var(--ink); }
+  .gh-link svg { width: 16px; height: 16px; flex: none; }
+
+  .dock {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    z-index: 10;
+  }
+
+  .scene-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--body);
+    font: 500 13px/1 var(--font-body);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .scene-btn:hover { background: var(--surface-raised); color: var(--ink); }
+
+  .scene-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: translateY(-2px);
+  }
+
+  .scene-btn svg { width: 17px; height: 17px; flex: none; }
+
+  .rail {
+    position: fixed;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    z-index: 10;
+  }
+
+  .rail-label {
+    color: var(--accent-deep);
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+  }
+
+  .swatch:hover { transform: scale(1.12); }
+  .swatch[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 480px) {
+    .dock { bottom: 18px; gap: 3px; padding: 6px; }
+    .scene-btn { padding: 10px 12px; gap: 6px; font-size: 12px; }
+    .scene-btn svg { width: 15px; height: 15px; }
+    .gh-link { top: 12px; right: 12px; padding: 8px 11px; font-size: 11px; }
+    .rail { left: 12px; padding: 13px 8px; gap: 11px; }
+    .swatch { width: 24px; height: 24px; }
+    #clock { height: 380px; }
+  }
+</style>
+</head>
+<body>
+  <div id="stage" aria-label="Animated scene"></div>
+
+  <div id="centerpiece" aria-hidden="true">
+    <canvas id="clock" aria-hidden="true"></canvas>
+    <div class="caption"><span class="dot"></span><span id="status">AUTUMN · BLACK</span></div>
+  </div>
+
+  <a class="gh-link" href="https://github.com/masrigaa/ascii-seasons"
+     target="_blank" rel="noopener"
+     aria-label="Open ASCII Seasons on GitHub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+    </svg>
+    GitHub
+  </a>
+
+  <nav class="rail" aria-label="Background colour">
+    <span class="rail-label" aria-hidden="true">BG</span>
+  </nav>
+
+  <nav class="dock" aria-label="Season">
+    <button class="scene-btn" type="button" data-scene="0" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      Autumn
+    </button>
+    <button class="scene-btn" type="button" data-scene="1" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/><path d="M12 9c0-3.3 2.7-6 6-6 0 3.3-2.7 6-6 6Z"/><path d="M12 15c0 3.3-2.7 6-6 6 0-3.3 2.7-6 6-6Z"/><path d="M9 12c-3.3 0-6-2.7-6-6 3.3 0 6 2.7 6 6Z"/><path d="M15 12c3.3 0 6 2.7 6 6-3.3 0-6-2.7-6-6Z"/>
+      </svg>
+      Spring
+    </button>
+    <button class="scene-btn" type="button" data-scene="2" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>
+      </svg>
+      Summer
+    </button>
+  </nav>
+
+<script src="autumn.js"></script>
+<script src="spring.js"></script>
+<script src="summer.js"></script>
+<script src="themes.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var stage = document.getElementById('stage');
+    var factories = [createAutumnLeaves, createSpring, createSummer];
+    var sceneButtons = Array.prototype.slice.call(document.querySelectorAll('.scene-btn'));
+    var rail = document.querySelector('.rail');
+    var swatches = [];
+    var current = null;
+    var sceneIndex = 0;
+    var themeIndex = 1; /* Black */
+    var status = document.getElementById('status');
+    var sceneNames = ['AUTUMN', 'SPRING', 'SUMMER'];
+
+    var clock = document.getElementById('clock');
+    var cctx = clock.getContext('2d');
+    var CW = 1, CH = 1, clockDpr = 1;
+    var RAMP = ' .,:-=+*#%@';
+    var ALPHAS = [0, 0.38, 0.68, 1];
+    var rasterCache = {};
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function raster(text, size) {
+      var key = text + '|' + size;
+      if (rasterCache[key]) return rasterCache[key];
+      var off = document.createElement('canvas');
+      var o = off.getContext('2d');
+      var font = '700 ' + size + 'px Georgia, "Times New Roman", serif';
+      o.font = font;
+      var w = Math.ceil(o.measureText(text).width) + 8;
+      var h = Math.ceil(size * 1.45) + 8;
+      off.width = w; off.height = h;
+      o = off.getContext('2d');
+      o.font = font;
+      o.fillStyle = '#fff';
+      o.textBaseline = 'alphabetic';
+      o.fillText(text, 4, size + 2);
+      var r = { w: w, h: h, data: o.getImageData(0, 0, w, h).data };
+      rasterCache[key] = r;
+      return r;
+    }
+
+    function clockColors() {
+      var light = document.body.dataset.bgLight === 'true';
+      function rgbOf(prop) {
+        var hex = getComputedStyle(document.body).getPropertyValue(prop).trim().replace('#', '');
+        return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16),
+          parseInt(hex.slice(4, 6), 16)];
+      }
+      var acc = rgbOf('--accent'), deep = rgbOf('--accent-deep');
+      var tile = light ? acc : acc.map(function (v) { return Math.round(v * 0.45); });
+      return { tile: tile.join(','), ink: light ? deep.join(',') : '255,255,255' };
+    }
+
+    function stamp(text, size, x, baseline, colors) {
+      var r = raster(text, size);
+      var cw = clamp(Math.round(size / 28), 3, 7);
+      var ch = clamp(Math.round(size / 16), 5, 11);
+      cctx.textAlign = 'center';
+      cctx.textBaseline = 'middle';
+      cctx.font = Math.round(ch * 0.95) + 'px ui-monospace, monospace';
+      cctx.shadowColor = document.body.dataset.bgLight === 'true'
+        ? 'rgba(255,255,255,0.95)' : 'rgba(0,0,0,0.95)';
+      cctx.shadowBlur = 2;
+      for (var row = 0; row < r.h; row += ch) {
+        for (var col = 0; col < r.w; col += cw) {
+          var cov = 0;
+          for (var sy = 0; sy < 2; sy++) for (var sx = 0; sx < 2; sx++) {
+            var px = col + (sx + 0.5) * cw / 2;
+            var py = row + (sy + 0.5) * ch / 2;
+            if (px >= r.w || py >= r.h) continue;
+            cov += r.data[(((py | 0) * r.w) + (px | 0)) * 4 + 3] / 255;
+          }
+          cov *= 0.25;
+          if (cov < 0.09) continue;
+          var a = 3;
+          var gi = clamp(Math.round(0.55 + cov * (RAMP.length - 1)), 0, RAMP.length - 1);
+          var cx = x + col, cy = baseline - r.h + row;
+          cctx.globalAlpha = ALPHAS[a];
+          cctx.fillStyle = 'rgb(' + colors.tile + ')';
+          cctx.fillRect(cx, cy, cw - 1, ch - 1);
+          cctx.fillStyle = 'rgb(' + colors.ink + ')';
+          cctx.fillText(RAMP[gi], cx + cw / 2, cy + ch / 2);
+        }
+      }
+      cctx.globalAlpha = 1;
+      cctx.shadowBlur = 0;
+      return r.w;
+    }
+
+    function updateClock() {
+      if (!CW) return;
+      cctx.clearRect(0, 0, CW, CH);
+      var now = new Date();
+      var scale = clamp(CW / 600, 0.5, 1.1);
+      var big = Math.round(160 * scale), secSize = Math.round(92 * scale);
+      var wdSize = Math.round(46 * scale), dtSize = Math.round(40 * scale);
+      var colors = clockColors();
+      var hh = pad2(now.getHours()), mm = pad2(now.getMinutes()), ss = pad2(now.getSeconds());
+      stamp(hh, big, (CW - raster(hh, big).w) / 2, CH * 0.31, colors);
+      var wm = raster(mm, big).w, ws = raster(ss, secSize).w;
+      var gap = Math.round(14 * scale), sx = (CW - wm - gap - ws) / 2;
+      stamp(mm, big, sx, CH * 0.55, colors);
+      stamp(ss, secSize, sx + wm + gap, CH * 0.55, colors);
+      var days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+      var months = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+        'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+      var wd = days[now.getDay()];
+      var uw = raster(wd, wdSize).w;
+      stamp(wd, wdSize, (CW - uw) / 2, CH * 0.72, colors);
+      var ds = pad2(now.getDate()) + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+      stamp(ds, dtSize, (CW - raster(ds, dtSize).w) / 2, CH * 0.86, colors);
+    }
+
+    function sizeClock() {
+      var rect = clock.getBoundingClientRect();
+      clockDpr = Math.min(2, window.devicePixelRatio || 1);
+      CW = Math.max(1, Math.round(rect.width));
+      CH = Math.max(1, Math.round(rect.height));
+      clock.width = Math.round(CW * clockDpr);
+      clock.height = Math.round(CH * clockDpr);
+      cctx.setTransform(clockDpr, 0, 0, clockDpr, 0, 0);
+      updateClock();
+    }
+
+    SEASON_THEMES.forEach(function (theme, i) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'swatch';
+      button.style.background = theme.bg;
+      button.setAttribute('aria-label', theme.name + ' background');
+      button.title = theme.name;
+      button.setAttribute('aria-pressed', String(i === themeIndex));
+      button.addEventListener('click', function () { setTheme(i); });
+      rail.appendChild(button);
+      swatches.push(button);
+    });
+
+    function updateStatus() {
+      document.body.dataset.bgLight = String(SEASON_THEMES[themeIndex].light);
+      status.textContent = sceneNames[sceneIndex] + ' · ' + SEASON_THEMES[themeIndex].name.toUpperCase();
+      updateClock();
+    }
+
+    function mount() {
+      if (current) current.destroy();
+      current = factories[sceneIndex](stage, { background: SEASON_THEMES[themeIndex].bg });
+    }
+
+    function setScene(i) {
+      sceneIndex = i;
+      document.body.dataset.season = ['autumn', 'spring', 'summer'][i];
+      updateStatus();
+      sceneButtons.forEach(function (b, n) {
+        b.setAttribute('aria-pressed', String(n === i));
+      });
+      mount();
+    }
+
+    function setTheme(i) {
+      themeIndex = i;
+      updateStatus();
+      swatches.forEach(function (b, n) {
+        b.setAttribute('aria-pressed', String(n === i));
+      });
+      mount();
+    }
+
+    sceneButtons.forEach(function (b) {
+      b.addEventListener('click', function () { setScene(Number(b.dataset.scene)); });
+    });
+
+    document.body.dataset.season = 'autumn';
+    sizeClock();
+    updateStatus();
+    mount();
+    setInterval(updateClock, 250);
+    window.addEventListener('resize', sizeClock);
+  })();
+</script>
+</body>
+</html>
