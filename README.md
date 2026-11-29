@@ -8,39 +8,39 @@
 
 ---
 
-## 🎬 What it looks like
+## 📸 Screenshots
 
-```
-Autumn          Spring            Summer
- \  *  /        *  .  *           .---.
-  \ | /       . \(/) .           /  *  \
--- (*) --    --  (*)  --         |  @  |
-  / | \       . (/\) .           \  *  /
- /  *  \        *  .  *           '---'
- leaves       sakura petals      paper lanterns
-```
+<p align="center">
+  <img src="media/autumn.png" alt="Autumn leaves on a dark floor" width="49%">
+  <img src="media/spring.png" alt="Spring sakura petals" width="49%">
+</p>
 
-Pick a season in the bottom dock, pick a background in the left rail, then
-click the scene. A character-cell clock keeps time in the middle.
+<p align="center"><i>Autumn leaves · Spring sakura petals</i></p>
+
+<p align="center">
+  <img src="media/summer.png" alt="Summer paper lanterns" width="49%">
+  <img src="media/spring-white.png" alt="Spring on a white background" width="49%">
+</p>
+
+<p align="center"><i>Paper lanterns · Spring on a pastel-white background</i></p>
 
 ---
 
 ## 🌟 Key features
 
 * **🍂 Autumn — leaves + gust**  
-  Leaves drift toward the viewer, grow as they approach, settle into litter, and
+  Leaves drift toward the viewer, grow as they approach, settle into litter and
   get swept off-screen by an expanding gust on click. An automatic gust clears
   the floor now and then so the loop keeps moving.
 * **🌸 Spring — smaller, many more petals**  
   Same screen-as-floor POV and same gust, but the leaves are tiny pale sakura
-  petals — two silhouettes (single petal and blossom), pink/white/lavender,
-  and roughly twice as many.
+  petals — two silhouettes (single petal and blossom), pink/white/lavender.
 * **🏮 Summer — lanterns that catch fire**  
-  Big paper lanterns rise slowly in the dark. Click anywhere and the nearest
-  lantern ignites, flares, tumbles down with sparks and smoke, then burns out.
+  Big paper lanterns rise in the dark. Click anywhere and the nearest one
+  ignites, flares, tumbles down with sparks and smoke, then burns out.
 * **🕰️ Character-cell clock**  
-  Hours, minutes + smaller seconds, weekday and date — all rasterised into
-  tiles and density-ramp glyphs. The caption follows the active season accent.
+  Hours, minutes + smaller seconds, weekday and date — rasterised into tiles and
+  density-ramp glyphs. The caption follows the active season accent.
 * **🎨 Five background swatches**  
   White, Black, Blush, Mint, Lavender in the left rail. Pale backgrounds
   automatically switch every scene to dark glyph ink.
@@ -62,27 +62,12 @@ ascii-seasons/
 │   ├── spring.js       createSpring()
 │   ├── summer.js       createSummer()
 │   └── themes.js       SEASON_THEMES
+├── media/              README screenshots
 ├── LICENSE
 └── README.md
 ```
 
 `index.html` stays at the root so GitHub Pages serves it directly.
-
----
-
-## 🚀 Quick start
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-```
-
-1. Pick a season in the **bottom dock**.
-2. Pick a background in the **left rail**.
-3. **Click the scene** — gust for autumn/spring, lantern ignition for summer.
-
-GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `/(root)`**.
 
 ---
 
@@ -106,10 +91,24 @@ same way.
 ### Options
 
 | Option | What it does |
-| --- | --- |
+| :---: | :---: |
 | `density` | Particle-count multiplier. Also accepts `?density=0.8`. |
 | `background` | Canvas clear colour; pale values switch to dark glyph ink. |
 | `target` | Element or selector. Defaults to `document.body`. |
+
+`SEASON_THEMES` in `js/themes.js` holds the five swatches used by the demo:
+**White**, **Black**, **Blush**, **Mint**, **Lavender**. Black is the default.
+
+---
+
+## 🎛 Controls
+
+| Control | Action |
+| :---: | :---: |
+| Bottom dock | Autumn / Spring / Summer |
+| Left rail | Background colour |
+| Left click on the scene | Gust (autumn, spring) or lantern ignition (summer) |
+| Right click / keyboard | Nothing |
 
 ---
 
@@ -118,7 +117,6 @@ same way.
 * HTML classes / ids: `kebab-case`. JS variables: `camelCase`.
 * CSS variables: `--kebab-case`, defined in `:root` or `body[data-season]`.
 * One file = one scene. No framework, no package manager.
-* Left click is the only interaction; right click and keyboard do nothing.
 
 ---
 
